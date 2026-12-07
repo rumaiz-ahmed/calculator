@@ -11,6 +11,11 @@ const OP: u32 = 0xff9500;
 
 impl Render for Calc {
     fn render(&mut self, _w: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+
+struct Calc;
+
+impl Render for Calc {
+    fn render(&mut self, _w: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {
         div()
             .size_full()
             .bg(rgb(0x1e1e1e))
@@ -64,6 +69,7 @@ impl Render for Calc {
                     equals_button(cx),
                 ]),
             ])
+            .child("Hello")
     }
 }
 
@@ -82,6 +88,8 @@ fn main() {
             },
         )
         .unwrap();
+        cx.open_window(WindowOptions::default(), |_, cx| cx.new(|_| Calc))
+            .unwrap();
         cx.activate(true);
     });
 }
