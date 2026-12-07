@@ -83,8 +83,6 @@ fn main() {
             },
         )
         .unwrap();
-        cx.open_window(WindowOptions::default(), |_, cx| cx.new(|_| Calc))
-            .unwrap();
         cx.activate(true);
     });
 }
