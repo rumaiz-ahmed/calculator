@@ -1,5 +1,5 @@
-use gpui::*;
 use crate::{Calc, NUM, OP};
+use gpui::*;
 
 pub fn backspace_button(cx: &mut Context<Calc>) -> Stateful<Div> {
     div()
@@ -16,7 +16,7 @@ pub fn backspace_button(cx: &mut Context<Calc>) -> Stateful<Div> {
         .hover(|s| s.bg(rgb(0x555555)))
         .child("⌫")
         .on_click(cx.listener(|this, _event, _window, cx| {
-            this.display.pop(); 
+            this.display.pop();
             cx.notify();
         }))
 }
@@ -104,7 +104,6 @@ pub fn button(label: &'static str, cx: &mut Context<Calc>, bg: u32) -> Stateful<
         }))
 }
 
-
 pub fn evaluate(expr: &str) -> Option<f64> {
     let normalized: String = expr
         .chars()
@@ -138,8 +137,14 @@ pub fn evaluate(expr: &str) -> Option<f64> {
         num.clear();
 
         match op {
-            '+' => { total += term; term = n; }
-            '-' => { total += term; term = -n; }
+            '+' => {
+                total += term;
+                term = n;
+            }
+            '-' => {
+                total += term;
+                term = -n;
+            }
             '*' => term *= n,
             '/' => term /= n,
             _ => return None,
@@ -211,4 +216,3 @@ mod tests {
         assert_eq!(evaluate(&d), Some(-10.0));
     }
 }
-
