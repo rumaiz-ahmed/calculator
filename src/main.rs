@@ -1,3 +1,4 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 use gpui::*;
 mod button;
 use button::{backspace_button, button, clear_button, equals_button, sign_button};
