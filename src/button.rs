@@ -171,8 +171,7 @@ fn toggle_sign(display: &mut String) {
     if let Some(sign @ ('-' | '−')) = prefix.chars().last() {
         let sign_start = prefix.len() - sign.len_utf8();
         let before = &prefix[..sign_start];
-        let unary = before.is_empty()
-            || before.ends_with(|c: char| matches!(c, '+' | '-' | '−' | '×' | '*' | '÷' | '/'));
+        let unary = before.is_empty() || before.ends_with(['+', '-', '−', '×', '*', '÷', '/']);
         if unary {
             display.replace_range(sign_start..prefix.len(), "");
             return;
